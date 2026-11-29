@@ -107,6 +107,17 @@
   ];
   var dpr = window.devicePixelRatio || 1;
   var lvl = window.innerWidth * window.innerHeight * dpr * dpr > 8e6 ? 1 : 0;
+
+  /* SAFARI (y todo iPhone/iPad, donde cualquier navegador es Safari por
+     dentro): SIN la deformacion. WebKit procesa los filtros SVG sobre
+     HTML (feDisplacementMap con un mapa nuevo por frame) sin aceleracion,
+     y la pagina entera se trababa. La medicion de frames no lo detecta:
+     lo que se traba es el dibujado, no el codigo. Quedan el glitch de
+     letras y el empujon + glitch de los nodos del fondo. */
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var safari = /AppleWebKit/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/.test(ua);
+  if (ios || safari) lvl = NIVELES.length - 1;
   var filt, fe, K, EDGE, mc, mx, mw = 0, mh = 0, img, rows, NEUTRO;
 
   function usar(l) {
@@ -311,7 +322,7 @@
       window.requestAnimationFrame(paso);
     });
   }
-  if (root.classList.contains('booting')) window.setTimeout(calibrar, 100);
+  if (NIVELES[lvl] && root.classList.contains('booting')) window.setTimeout(calibrar, 100);
 
   /* ==================================================================
      2. GLITCH DE TEXTO

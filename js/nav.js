@@ -71,7 +71,7 @@
   }
 
   var pedido = 0;
-  /* en el celular Precio y Contacto no se muestran (los esconde el CSS):
+  /* en el celular Precio, Resultados y Contacto no se muestran (los esconde el CSS):
      leyendo esas secciones no se enciende ninguna, en vez de una ajena */
   function seVe(a) { return !!a && a.getClientRects().length > 0; }
   function revisar() {

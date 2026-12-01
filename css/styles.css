@@ -196,8 +196,9 @@ main > section[id]{ scroll-margin-top: 62px; }
   }
   .nav::-webkit-scrollbar{ display: none; }
   .nav a{ flex: none; }
-  /* Precio y Contacto no: el precio esta apenas abajo del titulo y el
-     contacto es el boton de WhatsApp que tienen al lado */
+  /* Precio, Resultados y Contacto no: el precio esta apenas abajo del titulo y el
+     contacto es el boton de WhatsApp que tienen al lado; Resultados ya
+     tiene su link en la portada */
   .nav a.nav__ancho{ display: none; }
 }
 

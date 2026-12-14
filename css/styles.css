@@ -694,6 +694,11 @@ html.modal-abierto{ overflow: hidden; }
 }
 .modal__x:hover{ color: var(--fg); border-color: var(--line); }
 
+/* la frase de arriba de todo; el margen derecho deja lugar a la X */
+.modal__lema{
+  margin: 0 34px 12px 0; font-size: .95rem; font-weight: 500; line-height: 1.4;
+  color: var(--accent); text-wrap: balance;
+}
 .modal__h{
   margin: 0 34px 6px 0;
   font-family: var(--tech); font-size: clamp(1.25rem, 4.6vw, 1.5rem);

@@ -471,7 +471,7 @@
       } else if (e.key === 'Tab') {
         cerrar(false);
       } else if (e.key.length === 1) {
-        /* tipear salta: "co" -> Colombia, "t" -> Tarda mucho en arrancar */
+        /* tipear salta: "co" -> Colombia, "t" -> Tirones o microcortes */
         var letra = e.key.toUpperCase();
         for (var n = 1; n <= todas.length; n++) {
           var c = todas[(Math.max(i, 0) + n) % todas.length];
@@ -584,13 +584,14 @@
      esta en un elemento oculto para no exponer el diccionario entero. */
   function mensaje(d) {
     var base = (plantilla && plantilla.textContent) ||
-               'Hola! Soy {nombre}. Quiero el diagnostico gratis para mi {pc}: {problema}.';
-    /* el tipo de PC y el problema van en minuscula: en las etiquetas
-       estan capitalizados ("PC de escritorio") y en medio de la frase
-       quedaban como gritos. El dato que se guarda no se toca. */
+               'Hola! Soy {nombre}. Quiero el diagnostico gratis para mi {pc}. Lo que me gustaria resolver: {problema}.';
+    /* el tipo de PC va en minuscula: en la etiqueta esta capitalizado
+       y en medio de la frase quedaba como un grito. Lo que quiere resolver
+       va tal cual: esta despues de dos puntos, y en minuscula "FPS"
+       quedaba "fps". El dato que se guarda no se toca. */
     return base.split('{nombre}').join(d.nombre)
                .split('{pc}').join(d.pcTexto.toLowerCase())
-               .split('{problema}').join(d.probTexto.toLowerCase());
+               .split('{problema}').join(d.probTexto);
   }
 
   /* ------------------------------------------------------------------

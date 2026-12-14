@@ -19,7 +19,7 @@
    JSON igual; lo unico distinto es como lo carga el navegador.
    ================================================================== */
 window.MLPC = {
-    "precioAR": "54971",
+    "precioAR": "54970",
     "precioUSD": "49.70",
     "duracion": "90",
     "color": "#00fffb",

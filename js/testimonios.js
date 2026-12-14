@@ -351,7 +351,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarAlto);
 
     /* el idioma cambia con el selector del header: las fechas y el
-       "12 opiniones" estan escritos por aca, asi que se rearman */
+       "12 testimonios" estan escritos por aca, asi que se rearman */
     if (window.MutationObserver) {
       new MutationObserver(function () { if (items.length) { pintar(); ajustarAlto(); } })
         .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
